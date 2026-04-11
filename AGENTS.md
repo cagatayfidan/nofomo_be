@@ -26,9 +26,11 @@ yarn format       # prettier --write
 
 ## Architecture
 
-- Fresh NestJS scaffold; entry point is `src/main.ts` (port 3000)
+- NestJS scaffold; entry point is `src/main.ts` (port 3000)
 - `src/app.module.ts` is the root module
-- No database or ORM configured yet
+- **Database**: MongoDB with Mongoose (@nestjs/mongoose)
+  - Connection string: `process.env.MONGODB_URI` or defaults to `mongodb://localhost:27017/nofomo`
+  - Database module in `src/database/database.module.ts`
 
 ## Testing
 
