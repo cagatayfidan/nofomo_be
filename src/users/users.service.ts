@@ -1,29 +1,29 @@
 import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
 import * as bcrypt from 'bcryptjs';
-
-export interface User {
-  id: number;
-  username: string;
-  passwordHash: string;
-}
+import { User, UserDocument } from './user.schema';
 
 @Injectable()
 export class UsersService {
-  private users: User[] = [];
-  private nextId = 1;
+  constructor(
+    @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+  ) {}
 
-  async findByUsername(username: string): Promise<User | undefined> {
-    return this.users.find((u) => u.username === username);
+  async findByUsername(username: string): Promise<UserDocument | null> {
+    return this.userModel.findOne({ username }).exec();
   }
 
-  async create(username: string, password: string): Promise<User> {
+  async create(username: string, password: string): Promise<UserDocument> {
     const passwordHash = await bcrypt.hash(password, 10);
-    const user: User = { id: this.nextId++, username, passwordHash };
-    this.users.push(user);
-    return user;
+    const user = new this.userModel({ username, passwordHash });
+    return user.save();
   }
 
-  async validatePassword(user: User, password: string): Promise<boolean> {
+  async validatePassword(
+    user: UserDocument,
+    password: string,
+  ): Promise<boolean> {
     return bcrypt.compare(password, user.passwordHash);
   }
 }
