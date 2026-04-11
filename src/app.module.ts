@@ -5,7 +5,6 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { DatabaseModule } from './database/database.module';
 import { TopicsModule } from './topics/topics.module';
-import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
