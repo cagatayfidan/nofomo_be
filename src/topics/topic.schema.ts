@@ -25,6 +25,15 @@ export class Topic {
 
   @Prop()
   imageUrl: string;
+
+  @Prop({ default: true })
+  isActive: boolean;
+
+  @Prop({ default: null })
+  lastFetchedAt: Date;
+
+  @Prop({ default: 2 })
+  fetchIntervalHours: number;
 }
 
 export const TopicSchema = SchemaFactory.createForClass(Topic);
