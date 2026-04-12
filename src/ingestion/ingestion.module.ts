@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bull';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TopicsModule } from '../topics/topics.module';
 import { RssFeedScheduler } from './rss-feed.scheduler';
 import { RssFeedProcessor } from './rss-feed.processor';
@@ -9,8 +10,13 @@ export const RSS_INGESTION_QUEUE = 'rss-ingestion';
 
 @Module({
   imports: [
-    BullModule.registerQueue({
+    BullModule.registerQueueAsync({
       name: RSS_INGESTION_QUEUE,
+      imports: [ConfigModule],
+      useFactory: (config: ConfigService) => ({
+        name: config.get('RSS_INGESTION_QUEUE_NAME', RSS_INGESTION_QUEUE),
+      }),
+      inject: [ConfigService],
     }),
     TopicsModule,
   ],
