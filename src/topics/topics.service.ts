@@ -20,6 +20,20 @@ export class TopicsService {
     return this.topicModel.find().exec();
   }
 
+  async findAllActive(): Promise<TopicDocument[]> {
+    return this.topicModel.find({ isActive: true }).exec();
+  }
+
+  async findById(topicId: string): Promise<TopicDocument> {
+    return this.topicModel.findById(topicId).exec();
+  }
+
+  async updateLastFetchedAt(topicId: string, date: Date): Promise<void> {
+    await this.topicModel
+      .findByIdAndUpdate(topicId, { lastFetchedAt: date })
+      .exec();
+  }
+
   async findByUser(userId: string): Promise<Topic[]> {
     const subscriptions = await this.subscriptionModel
       .find({ userId: new Types.ObjectId(userId) })
